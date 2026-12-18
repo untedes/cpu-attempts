@@ -11,6 +11,6 @@ module instruction_mem(
     end
 
     always @ (posedge clock) begin
-        inst <= inst_mem[current_pc];
+        inst <= inst_mem[current_pc[13:2]];
     end
 endmodule

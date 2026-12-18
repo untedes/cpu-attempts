@@ -20,6 +20,7 @@ module alu_subsystem(
         case (alu_op)
             // Empty case for indicating future operation style.
             8'd0: result = a + b;
+            default: result = 32'd0;
         endcase
     end
 
