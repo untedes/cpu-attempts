@@ -9,6 +9,7 @@ module alu_subsystem(
     input wire [7:0] alu_op,
     output reg [31:0] result
 );
+
     // MUX A
     wire [31:0] a = alu_mux_a ? pc  : rs1;
     // MUX B
@@ -17,6 +18,7 @@ module alu_subsystem(
     // ALU
     always @ (*) begin
         case (alu_op)
+            // Empty case for indicating future operation style.
             8'd0: result = a + b;
         endcase
     end
