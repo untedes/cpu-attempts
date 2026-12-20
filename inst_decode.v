@@ -54,9 +54,9 @@ module inst_decode(
 
             7'b0000011: begin
                 // Load instructions
+                alu_mux_a = 0;
+                alu_mux_b = 1;
             end
-
-            // Remaining instructions
         endcase
     end
     
