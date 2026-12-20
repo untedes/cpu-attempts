@@ -24,11 +24,11 @@
 `define F3_BGEU     3'b111
 
 // Loads and stores
-`define F3_BYTE     3'b000       // LB  / SB
-`define F3_HALF     3'b001       // LH  / SH
-`define F3_WORD     3'b010       // LW  / SW
-`define F3_BYTE_U   3'b100       // LBU
-`define F3_HALF_U   3'b101       // LHU
+`define F3_BYTE     3'b000
+`define F3_HALF     3'b001
+`define F3_WORD     3'b010
+`define F3_BYTE_U   3'b100
+`define F3_HALF_U   3'b101
 
 // Alu CAlculation
 `define F3_ADD_SUB  3'b000
