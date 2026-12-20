@@ -40,6 +40,10 @@
 `define F3_OR       3'b110
 `define F3_AND      3'b111
 
+// Funct7 Choice
+`define F7_NORMAL    7'b0000000
+`define F7_ALTERNATE 7'b0100000
+
 // Alu Operation nicknames
 `define ALU_ADD     4'd0
 `define ALU_SUB     4'd1
