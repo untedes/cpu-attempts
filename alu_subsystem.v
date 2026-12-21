@@ -20,7 +20,6 @@ module alu_subsystem(
     // ALU
     always @ (*) begin
         case (alu_op)
-            // Empty case for indicating future operation style.
             `ALU_ADD: result = a + b;
             `ALU_OR: result = a | b;
             `ALU_AND: result = a & b;

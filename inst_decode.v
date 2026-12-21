@@ -41,7 +41,7 @@ module inst_decode(
 
     // Instruction decoding
     always @(*) begin
-        // Default assignments here
+        // Default assignments
         alu_op    = 8'd0;
         alu_a_sel = 2'd0;
         alu_b_sel = 1'b0;
