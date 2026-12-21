@@ -8,7 +8,7 @@ module inst_decode(
     output wire [4:0] rd,
 
     // ALU control
-    output reg [7:0] alu_op,
+    output reg [3:0] alu_op,
     output reg [1:0] alu_mux_a,
     output reg alu_mux_b,
 
@@ -35,12 +35,15 @@ module inst_decode(
     assign rs2 = inst[24:20];
     assign rd  = inst[11:7];
 
+    // ALU operation decoder variables
+    reg [2:0] alu_subop;
+
     // Instruction decoding
     always @(*) begin
         // Default assignments
         
-        alu_mux_a = `register1;
-        alu_mux_b = `register2;
+        alu_mux_a = `ALU_A_RS1;
+        alu_mux_b = `ALU_B_RS2;
         imm_type  = `IMM_NONE;
         mem_read  = 1'b0;
         mem_write = 1'b0;
@@ -50,27 +53,61 @@ module inst_decode(
 
         case (opcode)
             `OP_REG: begin
-                alu_mux_a = `register1;
-                alu_mux_b = `register2;
+                alu_mux_a = `ALU_A_RS1;
+                alu_mux_b = `ALU_B_RS2;
+                alu_subop = `ALU_MODE_REG;
             end
 
             `OP_IMM: begin
-                alu_mux_a = `register1;
-                alu_mux_b = `immediate;
+                alu_mux_a = `ALU_A_RS1;
+                alu_mux_b = `ALU_B_IMM;
+                imm_type  = `IMM_I;
+                alu_subop = `ALU_MODE_IMM;
             end
 
             `OP_LOAD: begin
-                alu_mux_a = `register1;
-                alu_mux_b = `immediate;
+                alu_mux_a = `ALU_A_RS1;
+                alu_mux_b = `ALU_B_IMM;
             end
             default: begin
+                alu_subop = `ALU_MODE_ADD;
                 illegal = 1;
             end
         endcase
     end
 
     always @ (*) begin
-        alu_op    = `ALU_ADD;
+        alu_op = `ALU_ADD;
+        case (alu_subop)
+            `ALU_MODE_ADD: alu_op = `ALU_ADD;
+            `ALU_MODE_REG: begin
+                case (funct3)
+                    `F3_ADD_SUB: alu_op = (funct7 == `F7_ALTERNATE) ? `ALU_SUB : `ALU_ADD;
+                    `F3_SLL:     alu_op = `ALU_SLL;
+                    `F3_SLT:     alu_op = `ALU_SLT;
+                    `F3_SLTU:    alu_op = `ALU_SLTU;
+                    `F3_XOR:     alu_op = `ALU_XOR;
+                    `F3_SRL_SRA: alu_op = (funct7 == `F7_ALTERNATE) ? `ALU_SRA : `ALU_SRL;
+                    `F3_OR:      alu_op = `ALU_OR;
+                    `F3_AND:     alu_op = `ALU_AND;
+                    default:     alu_op = `ALU_ADD;
+                endcase
+            end
+            `ALU_MODE_IMM: begin
+                case (funct3)
+                    `F3_ADDI: alu_op = `ALU_ADD;
+                    `F3_SLLI:     alu_op = `ALU_SLL;
+                    `F3_SLTI:     alu_op = `ALU_SLT;
+                    `F3_SLTIU:    alu_op = `ALU_SLTU;
+                    `F3_XORI:     alu_op = `ALU_XOR;
+                    `F3_SRLI_SRAI: alu_op = (funct7 == `F7_ALTERNATE) ? `ALU_SRA : `ALU_SRL;
+                    `F3_ORI:      alu_op = `ALU_OR;
+                    `F3_ANDI:     alu_op = `ALU_AND;
+                    default:     alu_op = `ALU_ADD;
+                endcase
+            end
+            default: alu_op = `ALU_ADD;
+        endcase
     end
     
 endmodule

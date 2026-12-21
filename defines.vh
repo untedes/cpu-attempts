@@ -30,7 +30,7 @@
 `define F3_BYTE_U   3'b100
 `define F3_HALF_U   3'b101
 
-// Alu CAlculation
+// ALU register type CAlculations
 `define F3_ADD_SUB  3'b000
 `define F3_SLL      3'b001
 `define F3_SLT      3'b010
@@ -40,11 +40,21 @@
 `define F3_OR       3'b110
 `define F3_AND      3'b111
 
+// ALU immediate type calculations
+`define F3_ADDI      3'b000
+`define F3_SLLI      3'b001
+`define F3_SLTI      3'b010
+`define F3_SLTIU     3'b011
+`define F3_XORI      3'b100
+`define F3_SRLI_SRAI 3'b101
+`define F3_ORI       3'b110
+`define F3_ANDI      3'b111
+
 // Funct7 Choice
 `define F7_NORMAL    7'b0000000
 `define F7_ALTERNATE 7'b0100000
 
-// Alu Operation nicknames
+// ALU Operation nicknames
 `define ALU_ADD     4'd0
 `define ALU_SUB     4'd1
 `define ALU_SLL     4'd2
@@ -56,7 +66,7 @@
 `define ALU_OR      4'd8
 `define ALU_AND     4'd9
 
-// Alu mux a and b inputs
+// ALU mux a and b inputs
 `define ALU_A_RS1   2'd0
 `define ALU_A_PC    2'd1
 `define ALU_A_ZERO  2'd2
@@ -71,14 +81,9 @@
 `define IMM_J       3'd4
 `define IMM_NONE    3'd5
 
-// Alu Subsystem mux inputs
-
-// MUX A
-`define register1 2'b00
-`define pc        2'b01
-
-// MUX B
-`define register2 1'b0
-`define immediate 1'b1
+// ALU Operation mode selection
+`define ALU_MODE_ADD  3'd0
+`define ALU_MODE_REG  3'd1
+`define ALU_MODE_IMM  3'd2
 
 `endif

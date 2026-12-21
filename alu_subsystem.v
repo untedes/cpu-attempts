@@ -8,14 +8,25 @@ module alu_subsystem(
     input wire [31:0] rs2, imm,
     input wire alu_mux_b,
     // ALU
-    input wire [7:0] alu_op,
+    input wire [3:0] alu_op,
     output reg [31:0] result
 );
 
+    reg [31:0] a;
+    reg [31:0] b;
     // MUX A
-    wire [31:0] a = alu_mux_a ? pc  : rs1;
-    // MUX B
-    wire [31:0] b = alu_mux_b ? imm : rs2;
+    always @ (*) begin
+        case (alu_mux_a)
+            `ALU_A_RS1:  a = rs1;
+            `ALU_A_PC:   a = pc;
+            `ALU_A_ZERO: a = 32'd0;
+            default:     a = 32'd0;
+        endcase
+        case (alu_mux_b)
+            `register2: b = rs2;
+            `immediate: b = imm;
+        endcase
+    end
 
     // ALU
     always @ (*) begin
