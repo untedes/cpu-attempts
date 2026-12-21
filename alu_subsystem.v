@@ -3,7 +3,7 @@
 module alu_subsystem(
     // MUX A
     input wire [31:0] rs1, pc,
-    input wire  alu_mux_a,
+    input wire [1:0] alu_mux_a,
     // MUX B
     input wire [31:0] rs2, imm,
     input wire alu_mux_b,

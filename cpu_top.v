@@ -4,6 +4,10 @@ module cpu_top(
 );
 
     wire [31:0] next_pc, current_pc, inst;
+    wire enable;
+    wire [31:0] rs1, rs2, pc, imm, result;
+    wire [1:0] alu_mux_a;
+    wire alu_mux_b;
 
     program_counter pcdut (
         .clock(clock),
