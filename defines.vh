@@ -69,5 +69,16 @@
 `define IMM_B       3'd2
 `define IMM_U       3'd3
 `define IMM_J       3'd4
+`define IMM_NONE    3'd5
+
+// Alu Subsystem mux inputs
+
+// MUX A
+`define register1 2'b00
+`define pc        2'b01
+
+// MUX B
+`define register2 1'b0
+`define immediate 1'b1
 
 `endif

@@ -9,15 +9,11 @@ module inst_decode(
 
     // ALU control
     output reg [7:0] alu_op,
-    output reg [1:0] alu_a_sel,
-    output reg alu_b_sel,
+    output reg [1:0] alu_mux_a,
+    output reg alu_mux_b,
 
     // Immediate control
     output reg [2:0] imm_type,
-
-    // Writeback control
-    output reg [1:0] wb_select,
-    output reg reg_write,
 
     // Memory control
     output reg mem_read,
@@ -42,12 +38,10 @@ module inst_decode(
     // Instruction decoding
     always @(*) begin
         // Default assignments
-        alu_op    = 8'd0;
-        alu_a_sel = 2'd0;
-        alu_b_sel = 1'b0;
-        imm_type  = 3'd0;
-        wb_select = 2'd0;
-        reg_write = 1'b0;
+        
+        alu_mux_a = `register1;
+        alu_mux_b = `register2;
+        imm_type  = `IMM_NONE;
         mem_read  = 1'b0;
         mem_write = 1'b0;
         branch    = 1'b0;
@@ -56,23 +50,27 @@ module inst_decode(
 
         case (opcode)
             `OP_REG: begin
-                alu_a_sel = 0;
-                alu_b_sel = 0;
+                alu_mux_a = `register1;
+                alu_mux_b = `register2;
             end
 
             `OP_IMM: begin
-                alu_a_sel = 0;
-                alu_b_sel = 1;
+                alu_mux_a = `register1;
+                alu_mux_b = `immediate;
             end
 
             `OP_LOAD: begin
-                alu_a_sel = 0;
-                alu_b_sel = 1;
+                alu_mux_a = `register1;
+                alu_mux_b = `immediate;
             end
             default: begin
                 illegal = 1;
             end
         endcase
+    end
+
+    always @ (*) begin
+        alu_op    = `ALU_ADD;
     end
     
 endmodule
