@@ -1,3 +1,5 @@
+
+`include "defines.vh"
 module inst_decode(
     input wire [31:0] inst,
     // Register addresses
@@ -7,8 +9,8 @@ module inst_decode(
 
     // ALU control
     output reg [7:0] alu_op,
-    output reg alu_mux_a,
-    output reg alu_mux_b,
+    output reg [1:0] alu_a_sel,
+    output reg alu_b_sel,
 
     // Immediate control
     output reg [2:0] imm_type,
@@ -38,24 +40,23 @@ module inst_decode(
     // Instruction decoding
     always @(*) begin
         // Default assignments here
+        reg_write = 0;
+
 
         case (opcode)
-            7'b0110011: begin
-                // R-type instructions
-                alu_mux_a = 0;
-                alu_mux_b = 0;
+            `OP_REG: begin
+                alu_a_sel = 0;
+                alu_b_sel = 0;
             end
 
-            7'b0010011: begin
-                // I-type arithmetic
-                alu_mux_a = 0;
-                alu_mux_b = 1;
+            `OP_IMM: begin
+                alu_a_sel = 0;
+                alu_b_sel = 1;
             end
 
-            7'b0000011: begin
-                // Load instructions
-                alu_mux_a = 0;
-                alu_mux_b = 1;
+            `OP_LOAD: begin
+                alu_a_sel = 0;
+                alu_b_sel = 1;
             end
         endcase
     end
