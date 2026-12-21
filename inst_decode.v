@@ -25,7 +25,9 @@ module inst_decode(
 
     // Control flow
     output reg branch,
-    output reg jump
+    output reg jump,
+
+    output reg illegal
 );
 
     // Field extraction
@@ -40,8 +42,17 @@ module inst_decode(
     // Instruction decoding
     always @(*) begin
         // Default assignments here
-        reg_write = 0;
-
+        alu_op    = 8'd0;
+        alu_a_sel = 2'd0;
+        alu_b_sel = 1'b0;
+        imm_type  = 3'd0;
+        wb_select = 2'd0;
+        reg_write = 1'b0;
+        mem_read  = 1'b0;
+        mem_write = 1'b0;
+        branch    = 1'b0;
+        jump      = 1'b0;
+        illegal   = 1'b0;
 
         case (opcode)
             `OP_REG: begin
@@ -57,6 +68,9 @@ module inst_decode(
             `OP_LOAD: begin
                 alu_a_sel = 0;
                 alu_b_sel = 1;
+            end
+            default: begin
+                illegal = 1;
             end
         endcase
     end

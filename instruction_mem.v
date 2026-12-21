@@ -1,7 +1,7 @@
 module instruction_mem(
-    input wire clock,
-    input wire [31:0] current_pc,
-    output reg [31:0] inst
+    input wire clk,
+    input wire [31:0] addr,
+    output reg [31:0] data
 );
     
     reg [31:0] inst_mem [0:4095];
@@ -10,7 +10,7 @@ module instruction_mem(
         // For loading instructions from a separate file.
     end
 
-    always @ (posedge clock) begin
-        inst <= inst_mem[current_pc[13:2]];
+    always @ (posedge clk) begin
+        data <= inst_mem[addr[13:2]];
     end
 endmodule
