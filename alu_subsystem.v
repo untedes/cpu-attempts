@@ -1,6 +1,7 @@
 
 `include "defines.vh"
-module alu_subsystem(
+module alu_subsystem
+(
     // MUX A
     input wire [31:0] rs1, pc,
     input wire [1:0] alu_mux_a,
@@ -23,8 +24,8 @@ module alu_subsystem(
             default:     a = 32'd0;
         endcase
         case (alu_mux_b)
-            `register2: b = rs2;
-            `immediate: b = imm;
+            `ALU_B_RS2: b = rs2;
+            `ALU_B_IMM: b = imm;
         endcase
     end
 

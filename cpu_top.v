@@ -1,4 +1,5 @@
-module cpu_top(
+module cpu_top
+(
     input wire clock,
     input wire reset
 );
@@ -22,7 +23,6 @@ module cpu_top(
         .inst(inst)
     );
     alu_subsystem aludut (
-        .clock(clock),
         .alu_mux_a(alu_mux_a),
         .alu_mux_b(alu_mux_b),
         .rs1(rs1),

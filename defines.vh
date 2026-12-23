@@ -79,11 +79,28 @@
 `define IMM_B       3'd2
 `define IMM_U       3'd3
 `define IMM_J       3'd4
-`define IMM_NONE    3'd5
 
 // ALU Operation mode selection
 `define ALU_MODE_ADD  3'd0
 `define ALU_MODE_REG  3'd1
 `define ALU_MODE_IMM  3'd2
+
+// System instructions
+`define INST_ECALL   32'h00000073
+`define INST_EBREAK  32'h00100073
+
+// WriteBack MUX
+`define WB_ALU      2'd0 
+`define WB_MEM      2'd1
+`define WB_PC4      2'd2
+
+// CPU States
+`define FETCH      3'd0
+`define DECODE     3'd1
+`define EXECUTE    3'd2
+`define MEMORY     3'd3
+`define WRITEBACK  3'd4
+`define NEXT_PC    3'd5
+`define HALT       3'd6
 
 `endif
