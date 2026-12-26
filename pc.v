@@ -1,4 +1,4 @@
-module program_counter(
+module pc(
     input wire clock, reset, enable,
     input wire [31:0] next_pc,
     output reg [31:0] current_pc

@@ -1,0 +1,12 @@
+Check what each opcode does from decoder thoroughly:
+LUI: why it uses zero and immediate?
+AUIPC: whats the difference from LUI?
+JAL: does it jump to pc + imm then write the previous pc to the register?
+JALR: is this literally JAL but its pc = imm instead?
+BRANCH: i mean it says branch, takes in pc and immediate what are the options?
+LOAD: interface hell v1.0
+STORE: interface hell v1.1
+IMM: just do alu calculations with rs1 and immediate?
+REG: good ol register arithmetic
+FENCE: do we even need this one?
+SYSTEM: im just gonna turn these into illegal instructions arent i?

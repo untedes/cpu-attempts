@@ -1,6 +1,6 @@
 
 `include "defines.vh"
-module inst_decode
+module decoder
 (
     input wire [31:0] inst,
     // Register addresses
@@ -44,6 +44,8 @@ module inst_decode
     wire [6:0] opcode = inst[6:0];
     wire [2:0] funct3 = inst[14:12];
     wire [6:0] funct7 = inst[31:25];
+    wire normalf7 = (funct7 == `F7_NORMAL);
+    wire alternatef7 = (funct7 == `F7_ALTERNATE);
 
     assign rs1 = inst[19:15];
     assign rs2 = inst[24:20];
@@ -168,15 +170,21 @@ module inst_decode
             `ALU_MODE_ADD: alu_op = `ALU_ADD;
             `ALU_MODE_REG: begin
                 case (funct3)
-                    `F3_ADD_SUB: alu_op = (funct7 == `F7_ALTERNATE) ? `ALU_SUB : `ALU_ADD;
+                    `F3_ADD_SUB: begin
+                        if (normalf7) alu_op = `ALU_ADD;
+                        if (alternatef7) alu_op = `ALU_SUB;
+                    end
                     `F3_SLL:     alu_op = `ALU_SLL;
                     `F3_SLT:     alu_op = `ALU_SLT;
                     `F3_SLTU:    alu_op = `ALU_SLTU;
                     `F3_XOR:     alu_op = `ALU_XOR;
-                    `F3_SRL_SRA: alu_op = (funct7 == `F7_ALTERNATE) ? `ALU_SRA : `ALU_SRL;
+                    `F3_SRL_SRA: begin
+                        if (normalf7) alu_op = `ALU_SRL;
+                        if (alternatef7) alu_op = `ALU_SRA;
+                    end
                     `F3_OR:      alu_op = `ALU_OR;
                     `F3_AND:     alu_op = `ALU_AND;
-                    default:     alu_op = `ALU_ADD;
+                    default: illegal = 1'b1;
                 endcase
             end
             `ALU_MODE_IMM: begin
@@ -186,13 +194,16 @@ module inst_decode
                     `F3_SLTI:     alu_op = `ALU_SLT;
                     `F3_SLTIU:    alu_op = `ALU_SLTU;
                     `F3_XORI:     alu_op = `ALU_XOR;
-                    `F3_SRLI_SRAI: alu_op = (funct7 == `F7_ALTERNATE) ? `ALU_SRA : `ALU_SRL;
+                    `F3_SRLI_SRAI: begin
+                        if (normalf7) alu_op = `ALU_SRL;
+                        if (alternatef7) alu_op = `ALU_SRA;
+                    end
                     `F3_ORI:      alu_op = `ALU_OR;
                     `F3_ANDI:     alu_op = `ALU_AND;
-                    default:      alu_op = `ALU_ADD;
+                    default: illegal = 1'b1;
                 endcase
             end
-            default: alu_op = `ALU_ADD;
+            default: illegal = 1'b1;
         endcase
     end
     

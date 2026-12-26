@@ -1,6 +1,6 @@
 
 `include "defines.vh"
-module alu_subsystem
+module alu
 (
     // MUX A
     input wire [31:0] rs1, pc,

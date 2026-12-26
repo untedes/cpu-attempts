@@ -1,4 +1,4 @@
-module load_store_unit
+module lsu
 (
     // CPU control
     input wire enable,

@@ -1,9 +1,9 @@
 
 `include "defines.vh"
-module registers
+module regfile
 (
     // Registers inputs
-    input wire clk, reg_write,
+    input wire clk, rf_write_enable,
     input wire [4:0] addr1, addr2, addr3,
 
     // Registers outputs
@@ -17,13 +17,12 @@ module registers
 
     // Register file
     reg [31:0] regs [1:31];
-    wire isntzero3 = addr3 != 5'd0;
 
-    //Writebakc MUX
+    //Writeback MUX
     reg [31:0] rd_data;
 
     always @ (posedge clk) begin
-        if (reg_write && isntzero3) regs[addr3] <= rd_data;
+        if (rf_write_enable && (addr3 != 5'd0)) regs[addr3] <= rd_data;
     end
     
     assign data1 = (addr1 == 0) ? 32'd0 : regs[addr1];
