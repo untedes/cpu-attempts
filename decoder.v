@@ -20,7 +20,7 @@ module decoder
     output reg [2:0] imm_type,
 
     // Register write
-    output reg reg_write,
+    output reg rf_write,
 
     // Memory control
     output wire [2:0] mem_type,
@@ -63,7 +63,7 @@ module decoder
         alu_mux_a = `ALU_A_RS1;
         alu_mux_b = `ALU_B_RS2;
         imm_type  = `IMM_I;
-        reg_write = 1'b0;
+        rf_write  = 1'b0;
         mem_read  = 1'b0;
         mem_write = 1'b0;
         branch    = 1'b0;
@@ -79,14 +79,14 @@ module decoder
                 alu_mux_a = `ALU_A_ZERO;
                 alu_mux_b = `ALU_B_IMM;
                 imm_type  = `IMM_U;
-                reg_write = 1'b1;
+                rf_write  = 1'b1;
             end
             
             `OP_AUIPC: begin
                 alu_mux_a = `ALU_A_PC;
                 alu_mux_b = `ALU_B_IMM;
                 imm_type  = `IMM_U;
-                reg_write = 1'b1;
+                rf_write  = 1'b1;
             end
 
             `OP_JAL: begin
@@ -94,7 +94,7 @@ module decoder
                 alu_mux_b = `ALU_B_IMM;
                 imm_type  = `IMM_J;
                 wb_sel    = `WB_PC4;
-                reg_write = 1'b1;
+                rf_write  = 1'b1;
                 jump      = 1'b1;
             end
 
@@ -102,7 +102,7 @@ module decoder
                 alu_mux_b = `ALU_B_IMM;
                 imm_type  = `IMM_I;
                 wb_sel    = `WB_PC4;
-                reg_write = 1'b1;
+                rf_write  = 1'b1;
                 jump      = 1'b1;
             end
 
@@ -117,13 +117,13 @@ module decoder
                 alu_mux_b = `ALU_B_IMM;
                 imm_type  = `IMM_I;
                 wb_sel    = `WB_MEM;
-                reg_write = 1'b1;
+                rf_write  = 1'b1;
                 mem_read  = 1'b1;
             end
 
             `OP_STORE: begin
                 alu_mux_b = `ALU_B_IMM;
-                imm_type = `IMM_S;
+                imm_type  = `IMM_S;
                 mem_write = 1'b1;
             end
 
@@ -131,12 +131,12 @@ module decoder
                 alu_mux_b = `ALU_B_IMM;
                 imm_type  = `IMM_I;
                 alu_subop = `ALU_MODE_IMM;
-                reg_write = 1'b1;
+                rf_write  = 1'b1;
             end
 
             `OP_REG: begin
                 alu_subop = `ALU_MODE_REG;
-                reg_write = 1'b1;
+                rf_write  = 1'b1;
             end
 
             `OP_FENCE: begin
@@ -157,7 +157,7 @@ module decoder
         endcase
 
         if (illegal) begin
-            reg_write = 1'b0;
+            rf_write  = 1'b0;
             mem_read  = 1'b0;
             mem_write = 1'b0;
         end
