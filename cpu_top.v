@@ -120,7 +120,7 @@ module cpu_top
         .completed(completed),
         .suppress_commit(suppress_commit),
         .valid(inst_valid),
-        .rf_write(rf_write)
+        .rf_write(rf_write),
         .pc_en(pc_en),
         .commit(rf_write_en)
     );
