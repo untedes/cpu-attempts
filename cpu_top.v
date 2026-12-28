@@ -124,4 +124,10 @@ module cpu_top
         .pc_en(pc_en),
         .commit(rf_write_en)
     );
+    branch_unit branch_unit1 (
+        .branch_type(branch_type),
+        .rs1_data(rs1_data),
+        .rs2_data(rs2_data),
+        .branch_taken(branch_taken)
+    );
 endmodule

@@ -1,9 +1,6 @@
 
 `include "defines.vh"
 module branch_unit (
-    input wire clock,
-    input wire reset,
-
     // Control signals
     input wire branch,
     input wire [2:0] branch_type,
