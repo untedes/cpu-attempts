@@ -19,11 +19,11 @@ module cpu_state
     // Load store unit signals
     input wire lsu_done,
     input wire lsu_misaligned,
-    output wire lsu_enable,
+    output wire lsu_en,
 
     // Commit signals, high for one cycle per instruction
-    output wire rf_write_enable,
-    output wire pc_enable,
+    output wire rf_write_en,
+    output wire pc_en,
 
     // Status
     output wire halted
@@ -60,9 +60,9 @@ module cpu_state
 
     // Outputs depend on the current state
     assign valid_instrmem   = (state == `FETCH);
-    assign lsu_enable       = (state == `MEMORY);
-    assign rf_write_enable = (state == `WRITEBACK) && rf_write;
-    assign pc_enable        = (state == `WRITEBACK);
+    assign lsu_en       = (state == `MEMORY);
+    assign rf_write_en = (state == `WRITEBACK) && rf_write;
+    assign pc_en        = (state == `WRITEBACK);
     assign halted           = (state == `HALT);
 
 endmodule

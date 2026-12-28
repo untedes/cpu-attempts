@@ -3,7 +3,7 @@
 module regfile
 (
     // Registers inputs
-    input wire clk, rf_write_enable,
+    input wire clk, rf_write_en,
     input wire [4:0] addr1, addr2, addr3,
 
     // Registers outputs
@@ -22,7 +22,7 @@ module regfile
     reg [31:0] rd_data;
 
     always @ (posedge clk) begin
-        if (rf_write_enable && (addr3 != 5'd0)) regs[addr3] <= rd_data;
+        if (rf_write_en && (addr3 != 5'd0)) regs[addr3] <= rd_data;
     end
     
     assign data1 = (addr1 == 0) ? 32'd0 : regs[addr1];

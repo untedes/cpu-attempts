@@ -15,14 +15,15 @@ module alu
 
     reg [31:0] a;
     reg [31:0] b;
-    // MUX A
     always @ (*) begin
         case (alu_mux_a)
+        // MUX A
             `ALU_A_RS1:  a = rs1;
             `ALU_A_PC:   a = pc;
             `ALU_A_ZERO: a = 32'd0;
             default:     a = 32'd0;
         endcase
+        // MUX B
         case (alu_mux_b)
             `ALU_B_RS2: b = rs2;
             `ALU_B_IMM: b = imm;
