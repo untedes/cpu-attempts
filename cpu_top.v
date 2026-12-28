@@ -5,7 +5,10 @@ module cpu_top
 );
 
     wire [31:0] next_pc, current_pc, inst, rs1_data, rs2_data, rd_data, imm, alu_data, mem_data;
-    wire pc_en, rf_write_en, alu_mux_b, valid_instrmem, ready_instrmem, rf_write, mem_read, mem_write, branch, jump, ecall, ebreak, illegal, lsu_done, lsu_misaligned, lsu_en, halted, completed, suppress_commit, inst_valid;
+    wire pc_en, rf_write_en, alu_mux_b, valid_instrmem, ready_instrmem;
+    wire rf_write, mem_read, mem_write, branch, jump, ecall, ebreak;
+    wire illegal, lsu_done, lsu_misaligned, lsu_en, halted, completed;
+    wire suppress_commit, inst_valid, branch_taken;
     wire [1:0] wb_sel, alu_mux_a;
     wire [2:0] imm_type, mem_type, branch_type;
     wire [3:0] alu_op;
@@ -15,7 +18,9 @@ module cpu_top
         .clock(clock),
         .reset(reset),
         .enable(pc_en),
-        .next_pc(next_pc),
+        .jump(jump),
+        .branch_taken(branch_taken),
+        .alu_data(alu_data),
         .current_pc(current_pc)
     );
     instrmem instrmem1 (
