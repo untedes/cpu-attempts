@@ -103,4 +103,11 @@
 `define NEXT_PC    3'd5
 `define HALT       3'd6
 
+// HALT States
+`define HALT_NONE            3'd0
+`define HALT_ILLEGAL         3'd1
+`define HALT_ECALL           3'd2
+`define HALT_EBREAK          3'd3
+`define HALT_LSU_MISALIGNED  3'd4
+
 `endif

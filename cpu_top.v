@@ -10,7 +10,7 @@ module cpu_top
     wire illegal, lsu_done, lsu_misaligned, lsu_en, halted, completed;
     wire suppress_commit, inst_valid, branch_taken;
     wire [1:0] wb_sel, alu_mux_a;
-    wire [2:0] imm_type, mem_type, branch_type;
+    wire [2:0] imm_type, mem_type, branch_type, halt_reason;
     wire [3:0] alu_op;
     wire [4:0] rs1_addr, rs2_addr, rd_addr;
 
@@ -122,12 +122,21 @@ module cpu_top
         .valid(inst_valid),
         .rf_write(rf_write),
         .pc_en(pc_en),
-        .commit(rf_write_en)
+        .rf_write_en(rf_write_en)
     );
     branch_unit branch_unit1 (
         .branch_type(branch_type),
         .rs1_data(rs1_data),
         .rs2_data(rs2_data),
         .branch_taken(branch_taken)
+    );
+    halt_handler halt_handler1 (
+        .halted(halted),
+        .illegal(illegal),
+        .ecall(ecall),
+        .ebreak(ebreak),
+        .lsu_misaligned(lsu_misaligned),
+        .halt_reason(halt_reason),
+        .suppress_commit(suppress_commit)
     );
 endmodule
