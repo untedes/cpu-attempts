@@ -112,6 +112,7 @@ module cpu_top
         .lsu_misaligned(lsu_misaligned),
         .lsu_en(lsu_en),
 
+        .inst_valid(inst_valid),
         .completed(completed),
 
         .halted(halted)

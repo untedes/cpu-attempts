@@ -22,6 +22,7 @@ module cpu_state
     output wire lsu_en,
 
     // Commit signals, high for one cycle per instruction
+    output reg inst_valid,
     output wire completed,
 
     // Status
@@ -37,6 +38,7 @@ module cpu_state
             case (state)
                 `FETCH: begin
                     if (ready_instrmem) state <= `DECODE;
+                    inst_valid <= 0;
                 end
                 `DECODE: begin
                     if (illegal || ecall || ebreak) state <= `HALT;
@@ -45,6 +47,7 @@ module cpu_state
                 `EXECUTE: begin
                     if (mem_read || mem_write) state <= `MEMORY;
                     else state <= `WRITEBACK;
+                    inst_valid <= 1;
                 end
                 `MEMORY: begin
                     if (lsu_misaligned) state <= `HALT;

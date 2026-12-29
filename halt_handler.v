@@ -8,12 +8,14 @@ module halt_handler(
     output wire suppress_commit
 );
     always @ (*) begin
-        if (illegal) halt_reason = `HALT_ILLEGAL;
-        else if (ecall)   halt_reason = `HALT_ECALL;
-        else if (ebreak)  halt_reason = `HALT_EBREAK;
-        else if (lsu_misaligned) halt_reason = `HALT_LSU_MISALIGNED;
+        if (halted) begin
+            if (illegal) halt_reason = `HALT_ILLEGAL;
+            else if (ecall)   halt_reason = `HALT_ECALL;
+            else if (ebreak)  halt_reason = `HALT_EBREAK;
+            else if (lsu_misaligned) halt_reason = `HALT_LSU_MISALIGNED;
+        end
         else halt_reason = `HALT_NONE;
     end
 
-    assign suppress_commit = (halt_reason == `HALT_NONE);
+    assign suppress_commit = (halt_reason != `HALT_NONE);
 endmodule
